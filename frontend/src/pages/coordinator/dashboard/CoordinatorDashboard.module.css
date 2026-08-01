@@ -1,0 +1,545 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  min-width: 0;
+}
+
+/* ==============================
+   HEADER
+================================= */
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.headerBar {
+  flex: 1;
+  min-width: 0;
+}
+
+.headerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+
+  padding: 0.26em 0.72em;
+
+  border: 1px solid
+    var(--color-border-green);
+  border-radius: 999px;
+
+  color: var(--color-dark-green);
+  background: var(--color-bg-green);
+
+  font-family: var(--body-font-main);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--color-primary-green);
+}
+
+/* ==============================
+   CARD TỔNG QUAN
+================================= */
+
+.eventCard {
+  display: grid;
+
+  grid-template-columns:
+    minmax(230px, 0.82fr)
+    minmax(430px, 1.7fr)
+    minmax(300px, 1fr);
+
+  gap: 1.2em;
+
+  min-height: 560px;
+  padding: 1.15em;
+
+  background: var(--color-bg-white);
+
+  border: 1.5px solid
+    var(--color-border-blue);
+
+  border-radius: var(--radius);
+
+  overflow: hidden;
+}
+
+.leftColumn,
+.middleColumn,
+.rightColumn {
+  min-width: 0;
+}
+
+/* ==============================
+   CỘT TRÁI
+================================= */
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.55em;
+
+  width: 100%;
+  min-height: 210px;
+  aspect-ratio: 1 / 1;
+
+  color: var(--color-secondary-blue);
+
+  border: 1px solid var(--color-bg-grey);
+  border-radius: var(--inner-radius);
+
+  background-color: #ffffff;
+
+  background-image:
+    linear-gradient(
+      45deg,
+      #f0f0f0 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      -45deg,
+      #f0f0f0 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 75%,
+      #f0f0f0 75%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 75%,
+      #f0f0f0 75%
+    );
+
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+
+  background-size: 24px 24px;
+
+  overflow: hidden;
+}
+
+.poster svg {
+  padding: 0.1em;
+
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.poster span {
+  padding: 0.25em 0.65em;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.statGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 0.4em;
+
+  padding: 0.7em 0.35em;
+
+  border-radius: var(--inner-radius);
+
+  background: var(--color-bg-blue);
+}
+
+.leftActions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0.75em;
+
+  margin-top: auto;
+  padding-bottom: 0.45em;
+}
+
+.actionButton {
+  width: 100%;
+  min-width: 0;
+
+  padding-left: 0.65em;
+  padding-right: 0.65em;
+}
+
+/* ==============================
+   CỘT GIỮA
+================================= */
+
+.middleColumn {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.85em;
+
+  padding: 0.2em 0;
+}
+
+.eventName {
+  margin: 0;
+
+  color: var(--color-primary-blue);
+
+  font-size:
+    clamp(1.45rem, 2vw, 2rem);
+
+  line-height: 1.15;
+}
+
+.metaRow {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 0.8em;
+
+  padding: 0.85em;
+
+  border-radius: var(--inner-radius);
+
+  background: var(--color-bg-blue);
+}
+
+.detailBlock {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.65em;
+}
+
+.detailLine {
+  display: flex;
+  align-items: baseline;
+
+  gap: 0.65em;
+
+  color: var(--color-text-primary);
+}
+
+.detailLine strong,
+.description strong {
+  color: var(--color-primary-blue);
+
+  font-size: 0.88rem;
+
+  white-space: nowrap;
+}
+
+.detailLine span,
+.description p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.description {
+  display: grid;
+
+  grid-template-columns:
+    auto 1fr;
+
+  align-items: start;
+
+  gap: 0.65em;
+}
+
+.description p {
+  color: var(--color-text-primary);
+}
+
+.timelineSection {
+  margin-top: auto;
+  padding-top: 0.1em;
+}
+
+.subHeading {
+  display: flex;
+  align-items: center;
+
+  gap: 0.45em;
+
+  margin-bottom: 0.45em;
+
+  color: var(--color-primary-blue);
+
+  font-family: var(--title-font-main);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+/* ==============================
+   CỘT PHẢI
+================================= */
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+
+  padding-left: 1em;
+
+  border-left: 1.5px solid
+    var(--color-border-blue);
+}
+
+.roundTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.6em;
+}
+
+.roundStatus {
+  color: var(--color-primary-orange);
+
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.countdownBadge {
+  padding: 0.23em 0.6em;
+
+  border: 1px solid
+    var(--color-border-orange);
+
+  border-radius: 999px;
+
+  color: var(--color-primary-orange);
+  background: var(--color-bg-orange);
+
+  font-size: 0.62rem;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.roundName {
+  margin: 0.35em 0 0.65em;
+
+  color: var(--color-primary-blue);
+
+  font-size: 1.25rem;
+}
+
+.roundInfo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.52em;
+
+  padding-bottom: 0.85em;
+
+  border-bottom: 1px solid
+    var(--color-border-blue);
+}
+
+.submissionTitle {
+  color: var(--color-secondary-blue);
+
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.roundInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.8em;
+
+  min-width: 0;
+}
+
+.roundInfoRow > span:first-child {
+  color: var(--color-secondary-blue);
+
+  font-size: 0.75rem;
+}
+
+.roundInfoRow strong {
+  color: var(--color-primary-blue);
+
+  font-size: 0.75rem;
+
+  text-align: right;
+}
+
+.rubricChip {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.35em;
+
+  padding: 0.25em 0.7em;
+
+  border: 1px solid
+    var(--color-border-blue);
+
+  border-radius: 999px;
+
+  color: var(--color-primary-blue);
+  background: var(--color-bg-white);
+
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.submissionCount {
+  color: var(--color-primary-blue);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+
+  border-radius: 999px;
+
+  background: var(--color-bg-blue);
+
+  overflow: hidden;
+}
+
+.progressTrack span {
+  display: block;
+
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--color-primary-blue);
+}
+
+.scheduleSection {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-height: 0;
+
+  padding-top: 0.8em;
+}
+
+.scheduleScroll {
+  flex: 1;
+
+  min-height: 0;
+  max-height: 350px;
+
+  overflow-y: auto;
+
+  padding:
+    0.2em 0.25em 0 0;
+}
+
+/* ==============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1320px) {
+  .eventCard {
+    grid-template-columns:
+      minmax(220px, 0.8fr)
+      minmax(420px, 1.55fr);
+  }
+
+  .rightColumn {
+    grid-column: 1 / -1;
+
+    padding:
+      1em 0 0;
+
+    border-top: 1.5px solid
+      var(--color-border-blue);
+
+    border-left: none;
+  }
+
+  .scheduleScroll {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  .eventCard {
+    grid-template-columns: 1fr;
+  }
+
+  .metaRow {
+    grid-template-columns: 1fr;
+  }
+
+  .rightColumn {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .headerRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .eventCard {
+    padding: 0.85em;
+  }
+
+  .statGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .description {
+    grid-template-columns: 1fr;
+
+    gap: 0.2em;
+  }
+
+  .roundTopRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

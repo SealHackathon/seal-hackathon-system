@@ -35,9 +35,9 @@ function ScoringPanel({
   onOpenRubric,
   onSaveDraft,
   onSubmit,
-  isReScoringMode,
+  onRequestEdit,
 }) {
-  const readOnly = status === 'done' && !isReScoringMode
+  const readOnly = status === 'done'
   const prefilled = status === 'draft' || status === 'done'
 
   const [scores, setScores] = useState(prefilled ? existing.scores ?? {} : {})
@@ -52,8 +52,8 @@ function ScoringPanel({
   const totalPct = Math.min(100, (total / 10) * 100)
   const totalBarStyle = { width: totalPct + '%' }
 
-  const scoredCount = criteria.filter((c) => scores[c.id] !== undefined && scores[c.id] !== null).length
-  const canSubmit = scoredCount === criteria.length
+  const scoredCount = criteria.filter((c) => scores[c.id] != null).length
+  const canSubmit = scoredCount >= 1
 
   const setScore = (id, v) => setScores((prev) => ({ ...prev, [id]: v }))
   const setNote = (id, v) => setNotes((prev) => ({ ...prev, [id]: v }))
@@ -78,23 +78,17 @@ function ScoringPanel({
 
       {/* Danh sách tiêu chí */}
       <div className={styles.criteria}>
-        {criteria.map((c) => {
-          const isDiscrepancyLock = isReScoringMode && !(existing.discrepantCriteriaIds || []).includes(c.id);
-          const isLocked = readOnly || isDiscrepancyLock;
-
-          return (
-            <CriterionRow
-              key={c.id}
-              criterion={c}
-              value={scores[c.id]}
-              note={notes[c.id]}
-              onScore={(v) => setScore(c.id, v)}
-              onNote={(v) => setNote(c.id, v)}
-              readOnly={isLocked}
-              isDiscrepancyLock={isDiscrepancyLock}
-            />
-          )
-        })}
+        {criteria.map((c) => (
+          <CriterionRow
+            key={c.id}
+            criterion={c}
+            value={scores[c.id]}
+            note={notes[c.id]}
+            onScore={(v) => setScore(c.id, v)}
+            onNote={(v) => setNote(c.id, v)}
+            readOnly={readOnly}
+          />
+        ))}
       </div>
 
       {/* Bình luận tổng thể */}
@@ -143,7 +137,21 @@ function ScoringPanel({
 
         <div className={styles.actions}>
           {readOnly ? (
-            <span className={styles.lockedNote}>Điểm đã nộp. Cần gửi yêu cầu từ bảng xếp hạng nếu muốn chỉnh sửa.</span>
+            existing.hasDiscrepancy ? (
+              <div className={styles.editZone}>
+                <Button
+                  label="Yêu cầu chỉnh sửa điểm"
+                  icon={PencilSimpleLine}
+                  iconWeight="fill"
+                  variant="outline"
+                  color="orange"
+                  onClick={() => onRequestEdit?.()}
+                />
+                <span className={styles.editHint}>Có chênh lệch điểm giữa các giám khảo nên được phép yêu cầu chỉnh sửa.</span>
+              </div>
+            ) : (
+              <span className={styles.lockedNote}>Điểm đã nộp, không thể chỉnh sửa.</span>
+            )
           ) : (
             <div className={styles.actionGroup}>
               <div className={styles.actionBtns}>

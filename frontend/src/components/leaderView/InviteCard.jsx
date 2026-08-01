@@ -2,7 +2,7 @@ import { Clock } from '@phosphor-icons/react'
 import SideCard from './SideCard'
 import Button from '../shared/Button'
 
-function InviteCard({ invites, onCancel, disabled }) {
+function InviteCard({ invites, onCancel }) {
   return (
     <SideCard
       color="orange"
@@ -17,7 +17,6 @@ function InviteCard({ invites, onCancel, disabled }) {
           labelSize={16}
           variant="outline"
           color='orange'
-          disabled={disabled}
           onClick={() => onCancel(item.memberId)}
         />
       )}

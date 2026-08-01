@@ -29,8 +29,6 @@ function FormInput({
   name,
   id,
   showCount,
-  className = '',
-  style,
   ...rest
 }) {
 
@@ -43,7 +41,7 @@ function FormInput({
   const ActionIcon = actionIcon
 
   return (
-    <div className={`${styles.wrapper} ${className}`} style={style}>
+    <div className={styles.wrapper}>
       {label && (
         <label
           htmlFor={inputId}

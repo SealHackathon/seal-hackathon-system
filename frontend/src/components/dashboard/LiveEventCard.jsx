@@ -16,7 +16,7 @@ function LiveEventCard({ event, isRegistered = false, onJoin, onViewRules }) {
 
     if (!event) return null
 
-    const registrationDeadline = event.closeRegisterTime ? new Date(event.closeRegisterTime) : null
+    const registrationDeadline = event.endDate ? new Date(event.endDate) : null
     const isRegistrationClosed = !isRegistered && registrationDeadline && !Number.isNaN(registrationDeadline.getTime())
         ? registrationDeadline.getTime() < now
         : false
@@ -41,8 +41,7 @@ function LiveEventCard({ event, isRegistered = false, onJoin, onViewRules }) {
         });
         return {
             date: dateStr,
-            isoDate: m.isoDate || m.date,
-            label: m.label || m.name
+            label: m.name
         };
     }) || [];
 
@@ -51,18 +50,18 @@ function LiveEventCard({ event, isRegistered = false, onJoin, onViewRules }) {
             <div className={styles.leftSide}>
                 {/* Ảnh bìa */}
                 <div className={styles.cover}>
-                    <img src={event.thumbnailImage || coverPlaceholder} alt="cover"></img>
+                    <img src={coverPlaceholder} alt="cover"></img>
                 </div>
                 
                 <div className={styles.stats}>
-                    <StatChip value={`${event.teamCount || 0} / ${event.maxTeamLimit || event.maxTeamMember || 'Không giới hạn'}`} label={<>Đội thi <span style={{color: '#E55C00'}}>*</span></>} />
-                    <StatChip value={`${event.participantCount || 0}`} label="Thí sinh" />
+                    <StatChip value={`${event.teamCount || 0} / 100`} label={<>Đội thi <span style={{color: '#E55C00'}}>*</span></>} />
+                    <StatChip value={`${event.participantCount || 0} / 500`} label="Thí sinh" />
                     <StatChip value={event.trackCount || 0} label="Hạng mục" />
                 </div>
 
                 {/* Nút */}
                 <div className={styles.actions}>
-                    <Button className={styles.btn} label={joinButtonLabel} variant="primary" color="blue" onClick={onJoin} disabled={isRegistrationClosed} /> 
+                    <Button className={styles.btn} label={joinButtonLabel} variant="primary" color="blue" onClick={onJoin} disabled={isRegistrationClosed} />
                     <Button className={styles.btn} label="Chi tiết thể lệ" variant="outline" color="blue" onClick={onViewRules} />
                 </div>
             </div>

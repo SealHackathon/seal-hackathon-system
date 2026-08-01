@@ -1,45 +1,84 @@
-import { useNavigate, useLocation } from 'react-router-dom'
+import {
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
+
 import Navbar from '../components/Navbar/Navbar'
 import CoordinatorSidebar from '../components/coordinator/CoordinatorSidebar'
 import styles from './CoordinatorLayout.module.css'
 
 function CoordinatorLayout({
   children,
-  defaultPage,
   activePage: activePageProp,
   onNavigate,
 }) {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // Auto-detect active page from URL
+  /*
+   * Tự động xác định mục sidebar
+   * đang được chọn dựa vào URL.
+   */
   let currentActive = 'events'
-  if (location.pathname.includes('/rubrics')) currentActive = 'rubric'
-  if (location.pathname.includes('/candidates')) currentActive = 'candidates'
-  if (location.pathname.includes('/teams')) currentActive = 'teams'
 
-  const activePage = activePageProp ?? currentActive
+  if (
+    location.pathname.includes('/overview')
+  ) {
+    currentActive = 'overview'
+  } else if (
+    location.pathname.includes('/rubrics')
+  ) {
+    currentActive = 'rubric'
+  }
+
+  const activePage =
+    activePageProp ?? currentActive
 
   function handleNavigate(id) {
     if (onNavigate) {
       onNavigate(id)
-    } else {
-      if (id === 'events') navigate('/admin/coordinator/events')
-      else if (id === 'rubric') navigate('/admin/coordinator/rubrics')
-      else if (id === 'candidates') navigate('/coordinator/candidates')
-      else if (id === 'teams') navigate('/coordinator/teams')
+      return
+    }
+
+    if (id === 'overview') {
+      navigate(
+        '/admin/coordinator/overview',
+      )
+    } else if (id === 'events') {
+      navigate(
+        '/admin/coordinator/events',
+      )
+    } else if (id === 'rubric') {
+      navigate(
+        '/admin/coordinator/rubrics',
+      )
     }
   }
 
-  const userInfo = localStorage.getItem('userInfo')
-    ? JSON.parse(localStorage.getItem('userInfo'))
-    : null
+  const storedUserInfo =
+    localStorage.getItem('userInfo')
+
+  let userInfo = null
+
+  try {
+    userInfo = storedUserInfo
+      ? JSON.parse(storedUserInfo)
+      : null
+  } catch {
+    userInfo = null
+  }
 
   return (
     <div className={styles.root}>
       <Navbar
         isLoggedIn={true}
-        user={userInfo ?? { name: 'BTC', email: '', avatar: null }}
+        user={
+          userInfo ?? {
+            name: 'BTC',
+            email: '',
+            avatar: null,
+          }
+        }
       />
 
       <div className={styles.body}>

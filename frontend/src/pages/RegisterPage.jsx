@@ -6,7 +6,6 @@ import FormInput from '../components/shared/FormInput'
 import Dropdown from '../components/shared/Dropdown'
 import Button from '../components/shared/Button'
 import styles from './RegisterPage.module.css'
-import axiosClient from '../api/axiosClient'
 const ROLE_OPTIONS = [
     { value: 'student_fpt', label: 'Sinh viên Đại học FPT' },
     { value: 'student_other', label: 'Sinh viên trường khác' },
@@ -55,33 +54,21 @@ function RegisterPage() {
         if (Object.keys(e2).length > 0) { setErrors(e2); return }
 
         try {
-            const res = await axiosClient.post('/auth/register', {
-                schoolName: form.role === 'student_fpt' ? 'Đại học FPT' : 'Khác',
-                studentId: form.role === 'student_fpt' ? form.studentId : '',
-                email: form.email,
-                password: form.password,
-                phone: form.phone
+            const res = await fetch('http://localhost:8080/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    schoolName: form.role === 'student_fpt' ? 'Đại học FPT' : 'Khác',
+                    studentId: form.role === 'student_fpt' ? form.studentId : '',
+                    email: form.email,
+                    password: form.password,
+                    phone: form.phone
+                }),
             })
-            const data = res.data
-
-            if (!res.ok) {
-                const errorMsg = data?.message || 'Có lỗi xảy ra';
-                const msgLower = errorMsg.toLowerCase();
-                
-                if (msgLower.includes('email')) {
-                    setErrors(prev => ({ ...prev, email: 'Email này đã được sử dụng' }));
-                } else if (msgLower.includes('điện thoại') || msgLower.includes('phone')) {
-                    setErrors(prev => ({ ...prev, phone: 'Số điện thoại này đã được sử dụng' }));
-                } else if (msgLower.includes('mssv') || msgLower.includes('mã số sinh viên') || msgLower.includes('mã sinh viên')) {
-                    setErrors(prev => ({ ...prev, studentId: 'Mã số sinh viên này đã được đăng ký' }));
-                } else {
-                    setErrors(prev => ({ ...prev, submit: 'Đăng ký thất bại, vui lòng thử lại' }));
-                }
-                return;
-            }
+            const data = await res.json()
 
             if (data === null) {
-                setErrors(prev => ({ ...prev, submit: 'Không thể gửi email xác nhận' }));
+                setErrors({ email: 'Email hoặc mã số sinh viên đã tồn tại' })
                 return
             }
 
@@ -127,33 +114,7 @@ function RegisterPage() {
                             iconLeft={UserCircle}
                             placeholder="SE190346"
                             value={form.studentId}
-                            onChange={e => {
-                                const val = e.target.value.toUpperCase();
-                                
-                                // Luôn cho phép nhập và cập nhật state
-                                setForm(prev => ({ ...prev, studentId: val }));
-                                setErrors(prev => ({ ...prev, studentId: '' }));
-
-                                // Khi gõ đủ 8 ký tự (hoặc copy paste) thì mới kiểm tra
-                                if (val.length >= 8) {
-                                    if (/^(SE|SS)\d{6}$/.test(val)) {
-                                        setTimeout(() => document.querySelector('input[type="email"]')?.focus(), 0);
-                                    } else {
-                                        setTimeout(() => {
-                                            setForm(prev => ({ ...prev, studentId: '' }));
-                                            
-                                            // Phân loại lỗi chi tiết để báo cho người dùng
-                                            if (!val.startsWith('SE') && !val.startsWith('SS')) {
-                                                setErrors(prev => ({ ...prev, studentId: 'Mã số sinh viên phải bắt đầu bằng SE hoặc SS' }));
-                                            } else if (/[^0-9]/.test(val.substring(2))) {
-                                                setErrors(prev => ({ ...prev, studentId: '6 ký tự cuối phải là số' }));
-                                            } else {
-                                                setErrors(prev => ({ ...prev, studentId: 'Sai mã số sinh viên, yêu cầu nhập lại' }));
-                                            }
-                                        }, 0);
-                                    }
-                                }
-                            }}
+                            onChange={e => setField('studentId', e.target.value)}
                             status={errors.studentId ? 'error' : 'default'}
                             message={errors.studentId}
                         />
@@ -201,7 +162,7 @@ function RegisterPage() {
                     />
 
                     <Button
-                        label="Đăng ký"
+                        label="Đăng kí"
                         variant="primary"
                         type="submit"
                         onClick={()=>handleSubmit}

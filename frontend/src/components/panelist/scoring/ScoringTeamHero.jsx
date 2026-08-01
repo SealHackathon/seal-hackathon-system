@@ -36,11 +36,13 @@ function initials(name) {
  * @param {function} [onToggleViolation]  — (nextFlagged) => void
  */
 function ScoringTeamHero({ team, onToggleViolation }) {
-  const flagged = !!team.flaggedViolation
+  const [flagged, setFlagged] = useState(!!team.flaggedViolation)
   const status = STATUS[team.status] ?? STATUS.unscored
 
   const toggle = () => {
-    onToggleViolation?.(!flagged)
+    const next = !flagged
+    setFlagged(next)
+    onToggleViolation?.(next)
   }
 
   return (

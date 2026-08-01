@@ -115,7 +115,9 @@
   min-width: 0;
 }
 
-.kpiValue {
+.kpiValue,
+.kpiValueOrange,
+.kpiValueGreen {
   display: inline-flex;
   align-items: baseline;
   gap: 0.2em;
@@ -131,6 +133,9 @@
   color: var(--color-primary-blue);
 }
 
+.kpiValueGreen {
+  color: var(--color-primary-green);
+}
 
 .kpiUnit {
   font-size: 0.8rem;

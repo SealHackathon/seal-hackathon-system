@@ -5,7 +5,8 @@ import StepFooter from '../shared/StepFooter'
 import FormInput from '../shared/FormInput'
 import FormTextarea from '../shared/FormTextarea'
 import styles from './CreateTeamStep.module.css'
-import axiosClient from '../../api/axiosClient'
+import axios from 'axios'
+
 // thêm tạm xóa sau
 import Button from '../shared/Button'
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
@@ -47,8 +48,9 @@ function CreateTeamStep({ onClose, onBack, onSubmit, currentUserEmail = localSto
     function handleNameBlur() {
         if (!name.trim()) return setNameMessage(''), setNameStatus('default')
         // TODO: GET /api/teams/check-name?name=...
-        axiosClient.get(`/team/check-name?name=${name}`)
-            .then((response) => {
+        axios.get(`http://localhost:8080/api/team/check-name?name=${name}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        }).then((response) => {
             if (response.data == false) {
                 setNameStatus('error')
                 setNameMessage('Tên đội đã tồn tại')

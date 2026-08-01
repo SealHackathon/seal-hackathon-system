@@ -74,7 +74,7 @@ function NoTeamView() {
           id: team.id,
           name: team.name,
           description: team.description,
-          maxSlots: 5,
+          maxSlots: 4,
           members: team.members.map(m => ({
             id: m.id,
             name: m.name,
@@ -196,7 +196,9 @@ function NoTeamView() {
         <CreateTeamStep emailStatus={emailStatus} emailMessage={emailMessage} onClose={() => setShowCreateTeam(false)}
           onSubmit={(data) => {
 
-            axiosClient.post('/team/create', data)
+            axios.post('http://localhost:8080/api/team/create', data, {
+              headers: { Authorization: `Bearer ${token}` }
+            })
               .then(() => {
                 setEmailMessage('Email hợp lệ')
                 setEmailStatus('default')
@@ -216,7 +218,9 @@ function NoTeamView() {
         <JoinByCodeStep onClose={() => setShowJoinByCode(false)}
           onSubmit={(data) => {
 
-            axiosClient.post('/team/join-by-code', data)
+            axios.post('http://localhost:8080/api/team/join-by-code', data, {
+              headers: { Authorization: `Bearer ${token}` }
+            })
               .then((response) => {
                 console.log(response.data)
                 window.location.reload()

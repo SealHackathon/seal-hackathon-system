@@ -33,7 +33,9 @@ function JoinTeamFlow({ onClose }) {
       onBack={() => setStep(2)}
       // onSubmit={(data) => {
 
-      //   axiosClient.post('/team/create', data)
+      //   axios.post('http://localhost:8080/api/team/create', data, {
+      //     headers: { Authorization: `Bearer ${token}` }
+      //   })
       //     .then(() => {
       //       onClose();
       //       window.location.reload();

@@ -34,7 +34,7 @@ function matchFilter(s, filter) {
  * @param {Array}    submissions
  * @param {function} [onScore]  — (submission) => void
  */
-function JudgeSubmissionTable({ submissions = [], onScore, onRequestEdit }) {
+function JudgeSubmissionTable({ submissions = [], onScore }) {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('all')
   const [sort, setSort] = useState('submittedAt')
@@ -131,7 +131,7 @@ function JudgeSubmissionTable({ submissions = [], onScore, onRequestEdit }) {
                   </td>
                 </tr>
                 {g.items.map((s) => (
-                  <JudgeSubmissionRow key={s.id} submission={s} onScore={onScore} onRequestEdit={onRequestEdit} />
+                  <JudgeSubmissionRow key={s.id} submission={s} onScore={onScore} />
                 ))}
               </Fragment>
             ))}

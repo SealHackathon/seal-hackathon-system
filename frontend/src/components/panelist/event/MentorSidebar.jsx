@@ -1,14 +1,8 @@
 import { useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Path, Warning } from '@phosphor-icons/react'
+import { ListChecks, Warning } from '@phosphor-icons/react'
 import DonutChart from '../../shared/DonutChart'
 import TimelineVertical from '../../shared/TimelineVertical'
-import Button from '../../shared/Button'
 import styles from './MentorSidebar.module.css'
-
-// ==========================================
-// MOCK DATA
-const ENABLE_MOCK_MENTOR_TIMELINE = false;
 
 /**
  * MentorSidebar — cột phải sticky của tab Mentor.
@@ -48,39 +42,17 @@ function MentorSidebar({ event }) {
   }, [teams])
 
   // ── Mốc tổng thể cho timeline (chuyển string -> Date) ──
-  const navigate = useNavigate();
-
-  const milestones = useMemo(() => {
-    const now = new Date();
-
-    return (mentor.milestones ?? []).map((m, index) => {
-      const _date = m.date ? new Date(m.date) : null;
-      const _endDate = m.endDate ? new Date(m.endDate) : null;
-      
-      const compareDate = _endDate || _date;
-      const isDone = (compareDate && compareDate < now) || m.status?.toLowerCase() === 'completed' || (ENABLE_MOCK_MENTOR_TIMELINE && index === 0);
-
-      return {
+  const milestones = useMemo(
+    () =>
+      (mentor.milestones ?? []).map((m) => ({
         id: m.id,
         title: m.title,
-        date: _date,
+        date: m.date ? new Date(m.date) : null,
         endDate: m.endDate ? new Date(m.endDate) : null,
         description: m.description,
-        action: isDone ? (
-          <div style={{ marginTop: '0.3em' }}>
-            <Button 
-              className={styles.btnSmall}
-              label="Xem kết quả" 
-              labelSize={18}
-              variant="primary" 
-              color="green" 
-              onClick={() => navigate(`/panelist/events/${event.id}/mentor/rounds/${m.id}/leaderboard`)} 
-            />
-          </div>
-        ) : null
-      };
-    });
-  }, [mentor.milestones, event.id, navigate]);
+      })),
+    [mentor.milestones],
+  )
 
   return (
     <div className={styles.stack}>
@@ -101,7 +73,7 @@ function MentorSidebar({ event }) {
       {/* Timeline mốc tổng thể */}
       <section className={styles.card}>
         <span className={styles.cardTitle}>
-          <Path size={18} weight="fill" className={styles.titleIcon} />
+          <ListChecks size={18} weight="fill" className={styles.titleIcon} />
           Mốc quan trọng
         </span>
         <div className={styles.timelineWrap}>
