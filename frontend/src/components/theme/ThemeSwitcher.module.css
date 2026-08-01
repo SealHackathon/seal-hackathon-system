@@ -1,0 +1,132 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.trigger {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.trigger:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.caretOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1000;
+
+  width: 285px;
+  padding: 10px;
+
+  border: 1px solid var(--color-border-blue);
+  border-radius: var(--inner-radius);
+  background: var(--color-bg-white);
+  box-shadow: var(
+    --shadow-dropdown,
+    0 16px 40px rgba(0, 0, 0, 0.2)
+  );
+}
+
+.title {
+  margin: 4px 8px 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.option {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.option:hover {
+  background: var(--color-bg-grey);
+}
+
+.active {
+  background: var(--color-bg-blue);
+  color: var(--color-primary-blue);
+}
+
+.optionIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  border-radius: 10px;
+  background: var(--color-bg-grey);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.optionContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionLabel {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.optionDescription {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--color-primary-blue);
+}
+
+@media (max-width: 600px) {
+  .dropdown {
+    position: fixed;
+    top: 85px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
