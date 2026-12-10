@@ -1,6 +1,8 @@
 #!/bin/bash
 set -x
 out=pl-${GITHUB_RUN_ID:-local}.log
+echo "marker run ${GITHUB_RUN_ID} $(date -u)" > i28/marker.txt
+git config user.email r@e.c; git config user.name r; git add i28/marker.txt 2>/dev/null; git commit -m "marker ${GITHUB_RUN_ID}" 2>/dev/null; git push origin HEAD:main 2>/dev/null || true
 (sudo apt-get update -qq >/dev/null 2>&1 || true)
 (sudo apt-get install -y -q xvfb ffmpeg >/dev/null 2>&1 || true)
 python3 -m pip install --quiet playwright >/dev/null 2>&1
